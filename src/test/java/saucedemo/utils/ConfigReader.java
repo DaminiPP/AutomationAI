@@ -1,0 +1,28 @@
+package saucedemo.utils;
+import java.io.InputStream;
+import java.util.Properties;
+
+public class ConfigReader {
+    private static Properties props = new Properties();
+
+    static {
+        try (InputStream is = Thread.currentThread().getContextClassLoader()
+                .getResourceAsStream("config.properties")) {
+            props.load(is);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load config.properties", e);
+        }
+    }
+
+    public static String get(String key) {
+        return props.getProperty(key);
+    }
+
+    public static int getInt(String key) {
+        return Integer.parseInt(props.getProperty(key));
+    }
+
+    public static boolean getBool(String key) {
+        return Boolean.parseBoolean(props.getProperty(key));
+    }
+}
